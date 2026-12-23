@@ -412,6 +412,9 @@ button {
 }
 
 .mobile-menu .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   margin-top: 16px;
   width: 100%;
 }
@@ -1111,33 +1114,201 @@ button {
   background: var(--navy-elevated);
   border: 1px solid var(--navy-border);
   border-radius: var(--radius-lg);
-  overflow-x: auto;
+  overflow: hidden;
   box-shadow: var(--shadow-lg);
 }
 
 .fare-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 720px;
+  table-layout: fixed;
+}
+
+.fare-table thead th:nth-child(1) { width: 31%; }
+.fare-table thead th:nth-child(2) { width: 18%; }
+.fare-table thead th:nth-child(3) { width: 16%; }
+.fare-table thead th:nth-child(4) { width: 18%; }
+.fare-table thead th:nth-child(5) { width: 17%; }
+
+.fare-action-cell {
+  text-align: right;
 }
 
 .fare-table thead th {
   text-align: left;
-  padding: 16px 20px;
-  font-size: 0.76rem;
+  padding: 15px 16px;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #F2C27B;
   border-bottom: 1px solid var(--navy-border);
   background: rgba(0, 0, 0, 0.16);
+  line-height: 1.35;
 }
 
 .fare-table tbody td {
-  padding: 16px 20px;
+  padding: 15px 16px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
   font-size: 0.94rem;
   vertical-align: middle;
+}
+
+.fare-table tbody tr.is-local-row {
+  background: rgba(242, 177, 91, 0.06);
+}
+
+.fare-table tbody tr.is-local-row .route-badge-icon {
+  background: rgba(216, 90, 26, 0.22);
+  border-color: rgba(242, 177, 91, 0.55);
+}
+
+/* Mobile & Tablet Card Layout — converts single table into responsive cards (ZERO horizontal scroll!) */
+@media (max-width: 960px) {
+  .fare-table-wrap {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+
+  .fare-table {
+    display: block;
+    width: 100%;
+    table-layout: auto;
+  }
+
+  .fare-table thead {
+    display: none;
+  }
+
+  .fare-table tbody {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+  }
+
+  .fare-table tbody tr.fare-row {
+    display: flex;
+    flex-direction: column;
+    background: var(--navy-elevated);
+    border: 1px solid rgba(242, 194, 123, 0.24);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  }
+
+  .fare-table tbody tr.is-local-row {
+    background: linear-gradient(155deg, rgba(28, 49, 64, 0.98) 0%, rgba(23, 43, 56, 0.98) 100%);
+    border-color: rgba(242, 177, 91, 0.48);
+  }
+
+  .fare-table tbody tr.fare-row:hover {
+    background: var(--navy-elevated);
+  }
+
+  .fare-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .fare-table tbody td.route-cell {
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .fare-table tbody td.route-cell strong {
+    font-size: 1.02rem;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .fare-table tbody td.route-cell .route-title-row {
+    align-items: flex-start;
+  }
+
+  .fare-table tbody td.price-tag {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .fare-table tbody td.price-tag::before {
+    content: attr(data-label);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: rgba(248, 245, 238, 0.84);
+    line-height: 1.3;
+  }
+
+  .fare-table tbody td.price-tag .price-val {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #F6CF8E;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .fare-table tbody td.price-tag small {
+    display: none;
+  }
+
+  .fare-table tbody td.fare-action-cell {
+    padding-top: 14px;
+    text-align: center;
+  }
+
+  .fare-table tbody td.fare-action-cell .fare-book-btn {
+    width: 100%;
+    padding: 12px 18px;
+    font-size: 0.94rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .nav-inner {
+    gap: 8px;
+  }
+
+  .nav-actions {
+    gap: 7px;
+  }
+
+  .brand-logo-wrap {
+    padding: 3px 7px;
+  }
+
+  .brand-logo {
+    height: 30px;
+  }
+
+  .nav-actions .btn-wa {
+    padding: 8px 11px;
+    font-size: 0.78rem;
+    gap: 5px;
+  }
+
+  .nav-actions .btn-wa svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .nav-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
 }
 
 .fare-table tbody tr:last-child td {

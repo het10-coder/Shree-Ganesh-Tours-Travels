@@ -151,15 +151,16 @@ const FLEET = [
   }
 ];
 
-/* ---------- Fixed Airport Fares ---------- */
+/* ---------- Fixed Airport & Local Duty Fares ---------- */
 const AIRPORT_FARES = [
   {
     route: 'Silvassa / Vapi → Mumbai Airport',
     sub: 'One-way Drop · ~160 km · ~3 hrs',
     tag: 'Toll Included',
+    tripType: 'Airport Fixed Fare',
     dzire: 2500,
     ertiga: 3500,
-    innova: 6000,
+    innova: 6500,
     matchPickups: ['silvassa', 'vapi'],
     matchDests: ['mumbai airport']
   },
@@ -167,16 +168,30 @@ const AIRPORT_FARES = [
     route: 'Mumbai Airport → Silvassa / Vapi',
     sub: 'Airport Pickup · 24/7 Meet & Greet',
     tag: '+ Airport Parking',
+    tripType: 'Airport Fixed Fare',
     dzire: 2500,
     ertiga: 3500,
-    innova: 6000,
+    innova: 6500,
     matchPickups: ['mumbai airport'],
     matchDests: ['silvassa', 'vapi']
+  },
+  {
+    route: 'Local Duty (8 hrs / 80 km)',
+    sub: 'Silvassa / Vapi Local Package · 8 hrs / 80 km',
+    tag: 'Extra km / hr extra',
+    tripType: 'Local Duty',
+    isLocal: true,
+    dzire: 2000,
+    ertiga: 2500,
+    innova: 3500,
+    matchPickups: [],
+    matchDests: []
   },
   {
     route: 'Silvassa / Vapi → Surat Airport',
     sub: 'One-way Drop · ~120 km · ~2.5 hrs',
     tag: 'Toll Included',
+    tripType: 'Airport Fixed Fare',
     dzire: 2500,
     ertiga: 3500,
     innova: 6000,
@@ -187,6 +202,7 @@ const AIRPORT_FARES = [
     route: 'Surat Airport → Silvassa / Vapi',
     sub: 'Airport Pickup · 24/7 Flight Tracking',
     tag: '+ Airport Parking',
+    tripType: 'Airport Fixed Fare',
     dzire: 2500,
     ertiga: 3500,
     innova: 6000,
@@ -361,27 +377,36 @@ function renderFleet(filter = 'all') {
 
 const PLANE_ICON_SVG = `<svg class="route-plane-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 8-2 2-1.5-3.7A2 2 0 0 0 15.646 5H8.4a2 2 0 0 0-1.903 1.257L5 10 3 8"/><path d="M7 14h.01"/><path d="M17 14h.01"/><rect width="18" height="8" x="3" y="10" rx="2"/><path d="M5 18v2"/><path d="M19 18v2"/></svg>`;
 
-/* ---------- Render Airport Fixed Fare Table ---------- */
+/* ---------- Render Airport & Local Duty Fixed Fare Table / Mobile Cards ---------- */
 function renderFareTables() {
   const airportBody = document.getElementById('airportFareBody');
 
   if (airportBody) {
     airportBody.innerHTML = AIRPORT_FARES.map((row, idx) => `
-      <tr>
+      <tr class="fare-row ${row.isLocal ? 'is-local-row' : ''}">
         <td class="route-cell">
           <div class="route-title-row">
             <span class="route-badge-icon">${PLANE_ICON_SVG}</span>
-            <div>
+            <div class="route-text">
               <strong>${row.route}</strong>
               <span>${row.sub} · ${row.tag}</span>
             </div>
           </div>
         </td>
-        <td class="price-tag">${formatINR(row.dzire)}<small>Dzire / Aura</small></td>
-        <td class="price-tag">${formatINR(row.ertiga)}<small>Ertiga (6 Seater)</small></td>
-        <td class="price-tag">${formatINR(row.innova)}<small>Innova Crysta (6 Seater)</small></td>
-        <td style="text-align:right;">
-          <button type="button" class="btn btn-wa btn-sm" data-book-airport="${idx}">
+        <td class="price-tag" data-label="Swift Dzire / Hyundai Aura">
+          <span class="price-val">${formatINR(row.dzire)}</span>
+          <small>Dzire / Aura</small>
+        </td>
+        <td class="price-tag" data-label="Ertiga (6 Seater)">
+          <span class="price-val">${formatINR(row.ertiga)}</span>
+          <small>Ertiga (6 Seater)</small>
+        </td>
+        <td class="price-tag" data-label="Innova Crysta (6 Seater)">
+          <span class="price-val">${formatINR(row.innova)}</span>
+          <small>Innova Crysta (6 Seater)</small>
+        </td>
+        <td class="fare-action-cell">
+          <button type="button" class="btn btn-wa btn-sm fare-book-btn" data-book-airport="${idx}">
             ${WA_ICON_SVG}
             <span>Book Now</span>
           </button>
@@ -392,10 +417,13 @@ function renderFareTables() {
     airportBody.querySelectorAll('[data-book-airport]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const row = AIRPORT_FARES[Number(btn.dataset.bookAirport)];
-        const [fromPart, toPart] = row.route.split('→').map((s) => s.trim());
+        const hasArrow = row.route.includes('→');
+        const fromPart = hasArrow ? row.route.split('→')[0].trim() : 'Silvassa / Vapi (Local)';
+        const toPart = hasArrow ? row.route.split('→')[1].trim() : row.route;
+        const label = row.isLocal ? 'local duty package' : 'fixed airport route';
         saveInquiryToSupabase({
           source: 'airport_fare',
-          trip_type: 'Airport Fixed Fare',
+          trip_type: row.tripType || 'Airport Fixed Fare',
           customer_name: document.getElementById('customerNameInput')?.value.trim() || null,
           customer_phone: document.getElementById('customerPhoneInput')?.value.trim() || null,
           pickup_location: fromPart,
@@ -409,7 +437,7 @@ function renderFareTables() {
         });
         const msg = [
           `Namaste ${BUSINESS_CONFIG.name},`,
-          `Please confirm fare for fixed airport route: *${row.route}* (${row.tag}).`,
+          `Please confirm fare for ${label}: *${row.route}* (${row.tag}).`,
           `Rates seen:`,
           `• Swift Dzire / Hyundai Aura (4 Seater AC): ${formatINR(row.dzire)}`,
           `• Ertiga (6 Seater AC): ${formatINR(row.ertiga)}`,
