@@ -124,8 +124,8 @@ const FLEET = [
     note: 'Plush Full AC captain-seat comfort for long highway runs, VIP guests, and senior-citizen yatras.'
   },
   {
-    id: 'forex_traveller',
-    name: 'Forex Traveller',
+    id: 'force_traveller',
+    name: 'Force Traveller',
     category: 'group',
     subtitle: 'Full AC Group Coach · 17 Seater',
     rate: 30,
