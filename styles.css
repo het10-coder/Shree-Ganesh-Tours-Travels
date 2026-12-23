@@ -3929,3 +3929,212 @@ button {
     width: 100%;
   }
 }
+
+/* ==========================================================
+   Share Your Experience — Google Review CTA Card
+   ========================================================== */
+.share-review-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 32px;
+  padding: 28px 32px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #10202B 0%, #193142 62%, #1E394A 100%);
+  border: 1px solid rgba(242, 194, 123, 0.34);
+  box-shadow: 0 20px 44px rgba(16, 32, 43, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.share-review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4285F4 0%, #34A853 33%, #FBBC05 66%, #EA4335 100%);
+}
+
+.share-review-card::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 177, 91, 0.2), transparent 70%);
+  pointer-events: none;
+}
+
+.share-review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 50px rgba(16, 32, 43, 0.26);
+  border-color: rgba(242, 194, 123, 0.58);
+}
+
+.share-review-left {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+.share-review-icon {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+  transition: transform 0.25s ease;
+}
+
+.share-review-card:hover .share-review-icon {
+  transform: rotate(-4deg) scale(1.05);
+}
+
+.share-star-badge {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #F8BC5C, #E0911C);
+  border: 2px solid #10202B;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.share-review-copy {
+  min-width: 0;
+}
+
+.share-review-eyebrow {
+  display: inline-block;
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #F2C27B;
+  margin-bottom: 5px;
+}
+
+.share-review-copy h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.18;
+}
+
+.share-review-copy p {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(248, 245, 238, 0.82);
+  max-width: 600px;
+}
+
+.share-review-copy p strong {
+  color: #F6CF8E;
+}
+
+.share-review-action {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-review-google {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #10202B;
+  font-size: 0.95rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-review-google::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(248, 188, 92, 0.32), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.btn-review-google:hover {
+  transform: translateY(-2px);
+  background: #FFFDF7;
+  box-shadow: 0 16px 32px rgba(242, 177, 91, 0.32);
+}
+
+.btn-review-google:hover::after {
+  left: 145%;
+}
+
+.share-review-note {
+  font-size: 0.72rem;
+  color: rgba(248, 245, 238, 0.62);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .share-review-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .share-review-left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+  }
+
+  .share-review-action {
+    width: 100%;
+  }
+
+  .btn-review-google {
+    width: 100%;
+    padding: 13px 18px;
+    font-size: 0.92rem;
+  }
+}
