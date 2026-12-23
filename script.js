@@ -107,8 +107,8 @@ const FLEET = [
     seatsLabel: '6 Seater + Driver',
     badge: 'Best Value',
     badgeClass: 'popular',
-    image: 'assets/car-ertiga-real.jpg',
-    note: 'Spacious Full AC 6-seater for family tours, Shirdi & darshan trips. <strong>Local 8 hr / 80 km: ₹2,500.</strong>'
+    image: 'assets/car-ertiga-real.jpg?v=2',
+    note: 'Spacious Full AC 6-seater ideal for family tours, Shirdi & darshan trips, and outstation highway travel.'
   },
   {
     id: 'innova',
