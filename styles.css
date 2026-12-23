@@ -1790,6 +1790,7 @@ button {
 }
 
 .yatra-card.custom-yatra {
+  grid-column: 1 / -1;
   background: linear-gradient(140deg, #FFF5EC, #FBF4E4);
   border-color: rgba(216, 90, 26, 0.35);
 }
