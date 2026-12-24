@@ -300,7 +300,7 @@ function renderFleet(filter = 'all') {
     return `
       <article class="car-card ${isHidden ? 'hidden' : ''}" data-category="${car.category}">
         <div class="car-media">
-          <img src="${car.image}" alt="${car.name} - ${car.subtitle}" loading="lazy" />
+          <img src="${car.image}" alt="${car.name} - ${car.subtitle} | Shree Ganesh Tours Travels Silvassa" loading="lazy" decoding="async" />
           <span class="car-badge ${car.badgeClass}">${car.badge}</span>
         </div>
         <div class="car-body">

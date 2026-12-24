@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://het10-coder.github.io/Shree-Ganesh-Tours-Travels/sitemap.xml
