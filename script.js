@@ -81,7 +81,7 @@ const FLEET = [
     seatsLabel: '4 Seater + Driver',
     badge: 'Most Booked',
     badgeClass: 'popular',
-    image: 'assets/car-dzire-real.jpg',
+    image: 'assets/car-dzire-real.jpg?v=2',
     note: 'Full AC ride ideal for airport drops, solo or small family trips, and business travel with clean interiors.'
   },
   {
@@ -94,7 +94,7 @@ const FLEET = [
     seatsLabel: '4 Seater + Driver',
     badge: 'Full AC Sedan',
     badgeClass: '',
-    image: 'assets/car-aura-real.jpg',
+    image: 'assets/car-aura-real.jpg?v=2',
     note: 'Smooth Full AC comfort with roomy boot space for luggage. Great choice for outstation city-to-city rides.'
   },
   {
@@ -107,7 +107,7 @@ const FLEET = [
     seatsLabel: '6 Seater + Driver',
     badge: 'Best Value',
     badgeClass: 'popular',
-    image: 'assets/car-ertiga-real.jpg?v=2',
+    image: 'assets/car-ertiga-real.jpg?v=3',
     note: 'Spacious Full AC 6-seater ideal for family tours, Shirdi & darshan trips, and outstation highway travel.'
   },
   {
@@ -120,7 +120,7 @@ const FLEET = [
     seatsLabel: '6 Seater + Driver',
     badge: 'Premium',
     badgeClass: 'popular',
-    image: 'assets/car-innova-real.jpg',
+    image: 'assets/car-innova-real.jpg?v=2',
     note: 'Plush Full AC captain-seat comfort for long highway runs, VIP guests, and senior-citizen yatras.'
   },
   {
@@ -133,7 +133,7 @@ const FLEET = [
     seatsLabel: '17 Seater + Driver',
     badge: 'Group & Yatra',
     badgeClass: '',
-    image: 'assets/car-forex-traveller.jpg',
+    image: 'assets/car-forex-traveller.jpg?v=2',
     note: 'Spacious Full AC 17-seater ideal for joint-family yatras, weddings, corporate tours & multi-day pilgrimages.'
   },
   {
@@ -146,7 +146,7 @@ const FLEET = [
     seatsLabel: '17 Seater + Driver',
     badge: 'Luxury 17 Seater',
     badgeClass: 'popular',
-    image: 'assets/car-urbania.jpg',
+    image: 'assets/car-urbania.jpg?v=2',
     note: 'Next-generation Full AC luxury touring van with wide reclining pushback seats for premium group & yatra travel.'
   }
 ];
@@ -300,7 +300,7 @@ function renderFleet(filter = 'all') {
     return `
       <article class="car-card ${isHidden ? 'hidden' : ''}" data-category="${car.category}">
         <div class="car-media">
-          <img src="${car.image}" alt="${car.name} - ${car.subtitle} | Shree Ganesh Tours Travels Silvassa" loading="lazy" decoding="async" />
+          <img src="${car.image}" alt="${car.name} - ${car.subtitle} | Shree Ganesh Tours Travels Silvassa" width="800" height="${car.id === 'ertiga' ? 500 : (car.id === 'force_traveller' || car.id === 'force_urbania' ? 450 : 600)}" loading="lazy" decoding="async" />
           <span class="car-badge ${car.badgeClass}">${car.badge}</span>
         </div>
         <div class="car-body">
@@ -732,6 +732,7 @@ function initUI() {
   const header = document.getElementById('siteHeader');
   const floatingWa = document.querySelector('.floating-wa');
   const scrollProgress = document.getElementById('scrollProgress');
+  let scrollTicking = false;
   const updateScrollUI = () => {
     const sy = window.scrollY;
     header.classList.toggle('scrolled', sy > 36);
@@ -743,8 +744,15 @@ function initUI() {
       const pct = docH > 0 ? Math.min(100, Math.max(0, (sy / docH) * 100)) : 0;
       scrollProgress.style.width = pct + '%';
     }
+    scrollTicking = false;
   };
-  window.addEventListener('scroll', updateScrollUI, { passive: true });
+  const onScroll = () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
   updateScrollUI();
 
   // Mobile menu toggle

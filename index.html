@@ -31,8 +31,8 @@
   <meta property="og:image" content="https://het10-coder.github.io/Shree-Ganesh-Tours-Travels/assets/hero-highway.jpg" />
   <meta property="og:image:secure_url" content="https://het10-coder.github.io/Shree-Ganesh-Tours-Travels/assets/hero-highway.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1344" />
-  <meta property="og:image:height" content="756" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="720" />
   <meta property="og:image:alt" content="Shree Ganesh Tours Travels - AC Cab, Airport Taxi and Outstation Car Rental in Silvassa" />
 
   <!-- Twitter / X Card Metadata -->
@@ -42,14 +42,16 @@
   <meta name="twitter:image" content="https://het10-coder.github.io/Shree-Ganesh-Tours-Travels/assets/hero-highway.jpg" />
   <meta name="twitter:image:alt" content="Shree Ganesh Tours Travels - AC Cab Service in Silvassa" />
 
-  <!-- Preload Hero LCP Image & Google Fonts -->
-  <link rel="preload" as="image" href="assets/hero-highway.jpg" fetchpriority="high" />
+  <!-- Preload Responsive Hero LCP Image & Non-Blocking Google Fonts -->
+  <link rel="preload" as="image" href="assets/hero-highway-mobile.jpg" media="(max-width: 768px)" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/hero-highway.jpg" media="(min-width: 769px)" fetchpriority="high" />
   <!-- Google Fonts: Fraunces (warm editorial display) + Plus Jakarta Sans (clean UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.min.css?v=15" />
 
   <!-- Verified Structured Data (Schema.org JSON-LD) -->
   <script type="application/ld+json">
@@ -268,7 +270,7 @@
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Shree Ganesh Tours Travels Home">
         <span class="brand-logo-wrap">
-          <img src="assets/logo.png" alt="Shree Ganesh Tours Travels logo - Cab and Taxi Service in Silvassa" class="brand-logo" decoding="async" />
+          <img src="assets/logo.png?v=2" alt="Shree Ganesh Tours Travels logo - Cab and Taxi Service in Silvassa" class="brand-logo" width="360" height="155" decoding="async" />
         </span>
       </a>
 
@@ -311,7 +313,10 @@
   <main>
     <section class="hero" id="home">
       <div class="hero-bg">
-        <img src="assets/hero-highway.jpg" alt="Scenic highway road trip with Shree Ganesh Tours Travels AC cab service in Silvassa" fetchpriority="high" decoding="async" />
+        <picture>
+          <source media="(max-width: 768px)" srcset="assets/hero-highway-mobile.jpg" />
+          <img src="assets/hero-highway.jpg" alt="Scenic highway road trip with Shree Ganesh Tours Travels AC cab service in Silvassa" width="1280" height="720" fetchpriority="high" decoding="async" />
+        </picture>
       </div>
       <div class="hero-overlay"></div>
 
@@ -941,52 +946,52 @@
               <div class="insta-marquee-track">
                 <!-- Sequence 1 -->
                 <figure class="insta-slide">
-                  <img src="assets/car-aura-real.jpg" alt="Hyundai Aura 4 Seater Full AC sedan car rental in Silvassa" loading="lazy" decoding="async" />
+                  <img src="assets/car-aura-real.jpg?v=2" alt="Hyundai Aura 4 Seater Full AC sedan car rental in Silvassa" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Hyundai Aura</figcaption>
                 </figure>
                 <figure class="insta-slide">
-                  <img src="assets/car-dzire-real.jpg" alt="Swift Dzire 4 Seater Full AC taxi service in Silvassa and Vapi" loading="lazy" decoding="async" />
+                  <img src="assets/car-dzire-real.jpg?v=2" alt="Swift Dzire 4 Seater Full AC taxi service in Silvassa and Vapi" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Swift Dzire</figcaption>
                 </figure>
                 <figure class="insta-slide">
-                  <img src="assets/car-ertiga-real.jpg?v=2" alt="Maruti Ertiga 6 Seater Full AC outstation cab rental in Silvassa" loading="lazy" decoding="async" />
+                  <img src="assets/car-ertiga-real.jpg?v=3" alt="Maruti Ertiga 6 Seater Full AC outstation cab rental in Silvassa" width="800" height="500" loading="lazy" decoding="async" />
                   <figcaption>Ertiga</figcaption>
                 </figure>
                 <figure class="insta-slide">
-                  <img src="assets/car-innova-real.jpg" alt="Toyota Innova Crysta 6 Seater AC luxury cab for airport taxi and outstation" loading="lazy" decoding="async" />
+                  <img src="assets/car-innova-real.jpg?v=2" alt="Toyota Innova Crysta 6 Seater AC luxury cab for airport taxi and outstation" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Innova Crysta</figcaption>
                 </figure>
                 <figure class="insta-slide">
-                  <img src="assets/car-forex-traveller.jpg" alt="Force Traveller 17 Seater AC Tempo Traveller booking in Silvassa" loading="lazy" decoding="async" />
+                  <img src="assets/car-forex-traveller.jpg?v=2" alt="Force Traveller 17 Seater AC Tempo Traveller booking in Silvassa" width="800" height="450" loading="lazy" decoding="async" />
                   <figcaption>Force Traveller</figcaption>
                 </figure>
                 <figure class="insta-slide">
-                  <img src="assets/car-urbania.jpg" alt="Force Urbania 17 Seater AC luxury van for group travel and yatras" loading="lazy" decoding="async" />
+                  <img src="assets/car-urbania.jpg?v=2" alt="Force Urbania 17 Seater AC luxury van for group travel and yatras" width="800" height="450" loading="lazy" decoding="async" />
                   <figcaption>Force Urbania</figcaption>
                 </figure>
                 <!-- Sequence 2 (seamless continuous loop) -->
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-aura-real.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-aura-real.jpg?v=2" alt="" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Hyundai Aura</figcaption>
                 </figure>
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-dzire-real.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-dzire-real.jpg?v=2" alt="" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Swift Dzire</figcaption>
                 </figure>
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-ertiga-real.jpg?v=2" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-ertiga-real.jpg?v=3" alt="" width="800" height="500" loading="lazy" decoding="async" />
                   <figcaption>Ertiga</figcaption>
                 </figure>
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-innova-real.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-innova-real.jpg?v=2" alt="" width="800" height="600" loading="lazy" decoding="async" />
                   <figcaption>Innova Crysta</figcaption>
                 </figure>
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-forex-traveller.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-forex-traveller.jpg?v=2" alt="" width="800" height="450" loading="lazy" decoding="async" />
                   <figcaption>Force Traveller</figcaption>
                 </figure>
                 <figure class="insta-slide" aria-hidden="true">
-                  <img src="assets/car-urbania.jpg" alt="" loading="lazy" decoding="async" />
+                  <img src="assets/car-urbania.jpg?v=2" alt="" width="800" height="450" loading="lazy" decoding="async" />
                   <figcaption>Force Urbania</figcaption>
                 </figure>
               </div>
@@ -1138,7 +1143,7 @@
 
         <div class="yatra-layout reveal">
           <div class="yatra-visual">
-            <img src="assets/yatra-temple.jpg" alt="Sacred Indian temple pilgrimage route for All-India Yatra tours by Shree Ganesh Tours Travels" loading="lazy" decoding="async" />
+            <img src="assets/yatra-temple.jpg?v=2" alt="Sacred Indian temple pilgrimage route for All-India Yatra tours by Shree Ganesh Tours Travels" width="960" height="540" loading="lazy" decoding="async" />
             <div class="yatra-visual-caption">
               <h3>One Car. One Driver. Peaceful Yatra.</h3>
               <p>Senior-citizen friendly pacing, clean rest stops, and full route support across India from start to return.</p>
@@ -1190,7 +1195,7 @@
       <div class="container">
         <div class="corp-card reveal">
           <div class="corp-bg" aria-hidden="true">
-            <img src="assets/car-carens.jpg" alt="" loading="lazy" decoding="async" />
+            <img src="assets/car-carens.jpg?v=2" alt="" width="1080" height="608" loading="lazy" decoding="async" />
           </div>
           <div class="corp-scrim" aria-hidden="true"></div>
 
@@ -1479,7 +1484,7 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="cta-band reveal">
-          <img src="assets/yatra-temple.jpg" alt="" class="cta-band-bg" aria-hidden="true" loading="lazy" decoding="async" />
+          <img src="assets/yatra-temple.jpg?v=2" alt="" class="cta-band-bg" width="960" height="540" aria-hidden="true" loading="lazy" decoding="async" />
           <div class="cta-band-content">
             <h2>Ready for your next journey or yatra?</h2>
             <p>Send your pickup, destination, date, day, time, and passenger count on WhatsApp. Get a quick, fair quote from Shree Ganesh Tours Travels.</p>
@@ -1510,7 +1515,7 @@
         <div>
           <a href="#home" class="brand footer-brand" aria-label="Shree Ganesh Tours Travels Home">
             <span class="brand-logo-wrap footer-logo-wrap">
-              <img src="assets/logo.png" alt="Shree Ganesh Tours Travels logo - Tours and Travels in Silvassa" class="brand-logo footer-logo" decoding="async" />
+              <img src="assets/logo.png?v=2" alt="Shree Ganesh Tours Travels logo - Tours and Travels in Silvassa" class="brand-logo footer-logo" width="360" height="155" decoding="async" />
             </span>
           </a>
           <p class="footer-desc">
@@ -1604,6 +1609,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.min.js?v=11" defer></script>
 </body>
 </html>

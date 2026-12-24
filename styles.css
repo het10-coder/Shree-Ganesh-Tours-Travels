@@ -438,6 +438,12 @@ button {
   z-index: 0;
 }
 
+.hero-bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .hero-bg img {
   width: 100%;
   height: 100%;
@@ -4137,4 +4143,31 @@ button {
     padding: 13px 18px;
     font-size: 0.92rem;
   }
+}
+
+/* ==========================================================
+   Performance: Off-screen Rendering & Smooth GPU Layers
+   (Zero visual change — skips off-screen layout until scrolled)
+   ========================================================== */
+@supports (content-visibility: auto) {
+  #fleet,
+  #fares,
+  #about,
+  #founders,
+  #yatra,
+  #corporate,
+  #why-us,
+  #reviews,
+  #faq,
+  #contact {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+}
+
+.marquee-track,
+.hills-track,
+.roadside-track,
+.footer-mini-car {
+  will-change: transform;
 }
