@@ -81,7 +81,7 @@ const FLEET = [
     seatsLabel: '4 Seater + Driver',
     badge: 'Most Booked',
     badgeClass: 'popular',
-    image: 'assets/car-dzire-real.jpg?v=2',
+    image: 'assets/car-dzire-real.jpg?v=3',
     note: 'Full AC ride ideal for airport drops, solo or small family trips, and business travel with clean interiors.'
   },
   {
@@ -300,7 +300,7 @@ function renderFleet(filter = 'all') {
     return `
       <article class="car-card ${isHidden ? 'hidden' : ''}" data-category="${car.category}">
         <div class="car-media">
-          <img src="${car.image}" alt="${car.name} - ${car.subtitle} | Shree Ganesh Tours Travels Silvassa" width="800" height="${car.id === 'ertiga' ? 500 : (car.id === 'force_traveller' || car.id === 'force_urbania' ? 450 : 600)}" loading="lazy" decoding="async" />
+          <img src="${car.image}" alt="${car.name} - ${car.subtitle} | Shree Ganesh Tours Travels Silvassa" width="800" height="${car.id === 'ertiga' || car.id === 'dzire' ? 500 : (car.id === 'force_traveller' || car.id === 'force_urbania' ? 450 : 600)}" loading="lazy" decoding="async" />
           <span class="car-badge ${car.badgeClass}">${car.badge}</span>
         </div>
         <div class="car-body">
