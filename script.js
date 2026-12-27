@@ -13,7 +13,7 @@ const BUSINESS_CONFIG = {
   displaySecondaryPhone: '+91 70410 32989',
   instagramHandle: '@_shree_ganesh_tours_travel_',
   instagramUrl: 'https://www.instagram.com/_shree_ganesh_tours_travel_?utm_source=ig_web_button_share_sheet&avpt=ZDNlZDc0MzIxNw==',
-  email: 'booking@shreeganeshtourstravels.in',
+  email: 'shreeganeshtourstravels25@gmail.com',
   serviceHours: '24/7 Cab & Yatra Booking',
   officeHours: 'Mon – Sat · 9:00 AM – 8:00 PM',
   baseArea: 'Gujarat & Maharashtra (All-India Outstation & Yatra)'
